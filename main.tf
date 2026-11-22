@@ -1,8 +1,14 @@
+
+
 # PROJECT 3 STARTER: student work begins here.
+
+
 #
 # Use the Docker provider declared in versions.tf to provision the existing
 # application with Redis. Do not use docker compose up for the submitted stack.
 #
+
+
 # Requirements:
 #   1. A private Docker network shared by the API and Redis.
 #   2. A named Docker volume for Redis data.
@@ -14,16 +20,47 @@
 #   7. No Redis host port publication.
 #
 # Consult Exercise 06 for Terraform resource syntax and lifecycle.
+
+
 #
 # TODO: docker_network
+resource "docker_network" "project_network" {
+
+
+}
+
+
 #
 # TODO: docker_volume
+resource "docker_volume" "redis_data" {
+
+
+}
+
+
 #
 # TODO: docker_image for Redis (and/or the prebuilt API image)
+resource "docker_image" "redis" {
+  name = "redis:7-alpine"
+}
+
 #
 # TODO: docker_container for Redis, with its /data volume mount
+resource "docker_container" "redis" {
+
+
+}
+
+
 #
 # TODO: docker_container for the API, with environment and port mappings
+resource "docker_container" "api" {
+
+
+}
+
+
+
 #
 # NOTE: An API container depends on Redis DNS availability and eventual
 # readiness. Explain startup ordering / retry behavior in your README.
