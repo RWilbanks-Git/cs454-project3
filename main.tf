@@ -1,9 +1,4 @@
 
-
-# PROJECT 3 STARTER: student work begins here.
-
-
-#
 # Use the Docker provider declared in versions.tf to provision the existing
 # application with Redis. Do not use docker compose up for the submitted stack.
 #
@@ -45,17 +40,31 @@ resource "docker_image" "redis" {
 #
 # TODO: docker_container for Redis, with its /data volume mount
 resource "docker_container" "redis" {
+  name = "project3-${var.environment}-redis"
+  image = docker_image.redis.image_id
 
+  networks_advanced {
+    name = docker_network.project_network.name
+  }
 
+  volumes {
+    volume_name = docker_volume.redis_data.name
+    container_path = "/data"
+  }
 }
-
 
 #
 # TODO: docker_container for the API, with environment and port mappings
 resource "docker_container" "api" {
-  name = project3-${var.environment}-api"
+  name = "project3-${var.environment}-api"
   image = "cs454-project3-api:1.0"
 
+  env = [ 
+    "PORT=3000", 
+    "SERVICE_NAME=project3-${var.environment}-api",
+    "REDIS_HOST=project3-${var.environment}-redis",
+    "REDIS_PORT=6379"
+  ]
 
   networks_advanced {
     name = docker_network.project_network.name
@@ -65,11 +74,8 @@ resource "docker_container" "api" {
     internal = 3000
     external = var.host_port
   }
-
-
+  depends_on = [docker_container.redis]
 }
-
-
 
 #
 # NOTE: An API container depends on Redis DNS availability and eventual
