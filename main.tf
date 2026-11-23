@@ -53,6 +53,18 @@ resource "docker_container" "redis" {
 #
 # TODO: docker_container for the API, with environment and port mappings
 resource "docker_container" "api" {
+  name = project3-${var.environment}-api"
+  image = "cs454-project3-api:1.0"
+
+
+  networks_advanced {
+    name = docker_network.project_network.name
+  }
+
+  ports {
+    internal = 3000
+    external = var.host_port
+  }
 
 
 }
