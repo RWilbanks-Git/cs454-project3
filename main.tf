@@ -25,16 +25,14 @@
 #
 # TODO: docker_network
 resource "docker_network" "project_network" {
-
-
+  name = "project3-${var.environment}-network"
 }
 
 
 #
 # TODO: docker_volume
 resource "docker_volume" "redis_data" {
-
-
+  name = "project3-${var.environment}-redis-data"
 }
 
 
