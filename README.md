@@ -1,6 +1,6 @@
 # CS454 Project 3 
 
-
+ 
 ## Part A:) Declare and Provision 
 
 ```bash
@@ -25,6 +25,7 @@ Running docker ps also shows that the project3-dev-api container was remade, whi
 
 
 ## Part D:) Engineering Explanation
+Screenshots and actual explanations will be added soon, I swear!
 
 
 ## Part E:) Evidence and Repository Hygiene
