@@ -1,5 +1,11 @@
 # CS454 Project 3 
 
+
+## Prerequisites
+- Docker Desktop
+- Terraform
+- curl
+
  
 ## Part A:) Declare and Provision 
 
