@@ -2,11 +2,66 @@
 
 
 ## Prerequisites
-- Docker Desktop
-- Terraform
+- Docker Desktop (Make sure it is open/running before starting!)
+- Terraform (Version 1.5.0 or later)
 - curl
+//////////////////////////////////////////////////////////////////////////////////////////////////
+## General Walkthrough Draft
+### Stuff For Part A
 
- 
+First, build the application using the following:
+```bash
+docker build -t cs454-project3-api:1.0 ./app
+```
+
+In this repository, only a ".example" file was given to help avoid any potential privacy concerns from the creator. We want a ".tfvars" file, so we will copy the contents of the ".example" file into a new ".tfvars" file. 
+Use the following to copy the contents into a new ".tfvars" file:
+```bash
+Copy-Item .\terraform.tfvars.example .\terraform.tfvars
+```
+
+Let's start by initializing Terraform:
+```bash
+terraform init
+```
+You should be able to see a ".terraform" folder in your directory now (if this ran as expected).
+
+Now, let's format and validate the Terraform files: 
+```bash
+terraform fmt
+terraform validate
+```
+
+Let's take a look at what Terraform wants to create/change at the moment:
+```bash
+terraform plan
+```
+Now, apply the changes mentioned in "terraform plan" using the following:
+```bash
+terraform apply
+```
+PowerShell/Terminal will ask if you would like to perform these actions. 
+Reply specifically with "yes" (no quotes) as it requests in order to continue. 
+
+After everything finishes, the changes mentioned in "terraform plan" should have been made. 
+
+To check and make sure the resulting HTTP endpoint responds correctly and 
+that the API can communicate with Redis, let's run the following:
+```bash
+terraform output
+```
+
+
+
+
+
+
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////
 ## Part A:) Declare and Provision 
 
 ```bash
