@@ -45,15 +45,51 @@ Reply specifically with "yes" (no quotes) as it requests in order to continue.
 
 After everything finishes, the changes mentioned in "terraform plan" should have been made. 
 
-To check and make sure the resulting HTTP endpoint responds correctly and 
-that the API can communicate with Redis, let's run the following:
+Now let's take a look at the the address we're going to use to access the API (should be http://localhost:8080), and test it out with curl:
 ```bash
+terraform output
+curl http://localhost:8080
+```
+In my evidence file, I have already run it once before, so my "localCount" and "redisCount" values are both at 2, but, if this is the first time you are running this, both should be at 1 and continue to count upwards as you use it (things will change a bit in a minute when we start messing with files though). 
+
+
+
+
+//// END OF PART A (I think)
+//// START OF PART B (I think)
+
+Now, let's mess with the files a bit and see what happens.
+To be more specific, let's check and see what happens if we change the the value of an input variable that is used/referenced by the "outputs.tf" file. 
+Here, the "terraform.tfvars" file (or whatever you named your copy of the "terraform.tfvars.example") contains an input variable named "host_port", which has the value of 8080 by default. That value (the 8080) is used to determine what port is used to access the API  (you can see this in what we ran with curl earlier (http://localhost:8080)). 
+
+Change the host_port value in "terraform.tfvars" to a different value (I picked 8081) before continuing.
+Since we changed an important value, let's see how terraform plans to deal with it, and apply said changes. Once again, you will need to reply "yes" when running "terraform apply". Also, check the output to ensure that a change was made (it should include the changed port number (8081 instead of 8080 for me)). 
+```bash
+terraform plan
+terraform apply
 terraform output
 ```
 
+Use curl to look for any changes that might've been made due to changing the input value.
+```bash
+curl http://localhost:8081
+```
+
+If done correctly, you should notice that the "localCount" value seems to have been reset, while the "redisCount" has not. This is because the API container had to be replaced due to a change in port mapping due to us changing the port value of "host_port" from 8080 to 8081 (or whatever you changed it to). The reason why the redis container did not have to be replaced is because the change in port had no direct affect on the redis container or how it is meant/intended to run.
+If you want a better look at how the API container had to be replaced and the redis container did not, you can run "docker ps" and compare the current "CREATED" and "STATUS" values between the two containers:
+```bash
+docker ps
+```
 
 
+// I believe this is the END OF PART B
+// STARTING PART C
 
+To take a look and see what Terraform believes it owns, we can take a look at its state list:
+```bash
+terraform state list
+```
+Your results should look similar, if not identical, to the screenshot seen below:
 
 
 
