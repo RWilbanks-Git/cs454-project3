@@ -50,7 +50,7 @@ Now let's take a look at the the address we're going to use to access the API (s
 terraform output
 curl http://localhost:8080
 ```
-In my evidence file, I have already run it once before, so my "localCount" and "redisCount" values are both at 2, but, if this is the first time you are running this, both should be at 1 and continue to count upwards as you use it (things will change a bit in a minute when we start messing with files though). 
+In my evidence file, I have already run it once before, so my "localCount" and "redisCount" values are both at 2, but, if this is the first time running this, both should be at 1 and continue to count upwards as you use it (things will change a bit in a minute when we start messing with files though). 
 
 
 
@@ -89,7 +89,36 @@ To take a look and see what Terraform believes it owns, we can take a look at it
 ```bash
 terraform state list
 ```
-Your results should look similar, if not identical, to the screenshot seen below:
+Results should look similar, if not identical, to the screenshot below.
+
+<img width="943" height="182" alt="13 ) docker_state_list" src="https://github.com/user-attachments/assets/5519d5d2-c216-4b27-9c08-16c5a2eb340d" />
+
+
+To replace an application-container, we can run the following: 
+```bash
+terraform apply -replace="docker_container.api
+```
+The name mentioned is taken from the results from "terraform state list".
+To check and/or prove that the Redis container survived the change and still works as before, we can run the following:
+```bash
+docker ps
+curl http://localhost:8081
+```
+
+
+An explanation for what would be needed to show Redis durability across replacement of the Redis container, the difference of configuration and state, and what happens if a resource is changed manually outside Terraform can be found in the /////////////Extra Questions & Answers File (name will likely change)/////////////////////
+
+When finally done with resources, we can use "terraform destroy" to destroy the project, then check to make sure everything was destroyed by using "docker ps" to check for containers, and/or "terraform state list" to see if anything remains for terraform. It is a good idea to check that none of the resources used (especially ones like "redis:7-alpine") are being used by any older projects or containers, as you are likely to get an error if so (this happened to me on one of my first attempts). 
+```bash
+terraform destroy
+docker ps
+terraform state list
+```
+
+
+
+##
+
 
 
 
@@ -98,12 +127,6 @@ Your results should look similar, if not identical, to the screenshot seen below
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
-## Part A:) Declare and Provision 
-
-```bash
-docker build -t cs454-project3-api:1.0 ./app
-```
-
 ## Part B:) Parameterize and Evolve 
 
 Likely a placeholder/draft:
@@ -117,13 +140,3 @@ Running terraform apply shows that the API was accessible through http://localho
 Running "curl http://localhost:8081" shows that the redisCount value was not reset and continues to count upwards from the previous value (in the screenshot, it has gone from the previous value of 3 up to 4), and that the localCount value was reset (instead of being 4 like redisCount, it is 1 now). 
 
 Running docker ps also shows that the project3-dev-api container was remade, while the project3-dev-redis remains the same. This can be seen by looking at the difference between times in the "STATUS" column. 
-
-## Part C:) State, Persistence, and Lifecycle
-
-
-## Part D:) Engineering Explanation
-Screenshots and actual explanations will be added soon, I swear!
-
-
-## Part E:) Evidence and Repository Hygiene
-
