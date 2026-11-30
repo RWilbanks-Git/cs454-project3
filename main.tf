@@ -1,9 +1,3 @@
-
-# Use the Docker provider declared in versions.tf to provision the existing
-# application with Redis. Do not use docker compose up for the submitted stack.
-#
-
-
 # Requirements:
 #   1. A private Docker network shared by the API and Redis.
 #   2. A named Docker volume for Redis data.
@@ -13,32 +7,26 @@
 #      the shared Docker network; SERVICE_NAME can identify your environment.
 #   6. Publish only the API's internal port 3000 to var.host_port.
 #   7. No Redis host port publication.
-#
-# Consult Exercise 06 for Terraform resource syntax and lifecycle.
 
 
-#
 # TODO: docker_network
 resource "docker_network" "project_network" {
   name = "project3-${var.environment}-network"
 }
 
 
-#
 # TODO: docker_volume
 resource "docker_volume" "redis_data" {
   name = "project3-${var.environment}-redis-data"
 }
 
 
-#
 # TODO: docker_image for Redis (and/or the prebuilt API image)
 resource "docker_image" "redis" {
   name = "redis:7-alpine"
 }
 
-#
-# TODO: docker_container for Redis, with its /data volume mount
+# TODO: docker_container for Redis, with /data volume mount
 resource "docker_container" "redis" {
   name = "project3-${var.environment}-redis"
   image = docker_image.redis.image_id
@@ -53,7 +41,7 @@ resource "docker_container" "redis" {
   }
 }
 
-#
+
 # TODO: docker_container for the API, with environment and port mappings
 resource "docker_container" "api" {
   name = "project3-${var.environment}-api"
@@ -76,7 +64,3 @@ resource "docker_container" "api" {
   }
   depends_on = [docker_container.redis]
 }
-
-#
-# NOTE: An API container depends on Redis DNS availability and eventual
-# readiness. Explain startup ordering / retry behavior in your README.
