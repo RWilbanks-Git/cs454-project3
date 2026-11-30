@@ -1,11 +1,11 @@
 # CS454 Project 3 
 ## Notes for Grader, TA, and/or User
 - Questions mentioned in Parts C and D are in a separate file titled "CS454 Project 3; Extra Questions & Diagram.pdf". 
-- Link:) https://github.com/RWilbanks-Git/cs454-project3/blob/main/CS454%20Project%203%3B%20Extra%20Questions%20%26%20Diagram.pdf
+- Extra Questions Link:) https://github.com/RWilbanks-Git/cs454-project3/blob/main/CS454%20Project%203%3B%20Extra%20Questions%20%26%20Diagram.pdf
+  
 - Questions mentioned in Part B are in the README.
-- 
 - Screenshots are in the evidence folder, and are numbered in order as they would appear in the General Walkthrough (what the user should be getting as they follow along).
-- Link:) https://github.com/RWilbanks-Git/cs454-project3/tree/main/evidence
+- Evidence Folder Link:) https://github.com/RWilbanks-Git/cs454-project3/tree/main/evidence
 
 ## Prerequisites 
 - Docker Desktop (Make sure it is open/running before starting!)
@@ -93,7 +93,7 @@ Results should look similar, if not identical, to the screenshot below.
 
 To replace an application-container, we can run the following: 
 ```bash
-terraform apply -replace="docker_container.api
+terraform apply -replace="docker_container.api"
 ```
 The name mentioned is taken from the results from "terraform state list".
 To check and/or prove that the Redis container survived the change and still works as before, we can run the following:
