@@ -1,27 +1,32 @@
 # CS454 Project 3 
-## Note for Grader/TA
-Questions mentioned in Parts C and D are in a separate file ///////////////
+## Notes for Grader, TA, and/or User
+- Questions mentioned in Parts C and D are in a separate file titled "CS454 Project 3; Extra Questions & Diagram.pdf". 
+- Link:) https://github.com/RWilbanks-Git/cs454-project3/blob/main/CS454%20Project%203%3B%20Extra%20Questions%20%26%20Diagram.pdf
+- Questions mentioned in Part B are in the README.
+- 
+- Screenshots are in the evidence folder, and are numbered in order as they would appear in the General Walkthrough (what the user should be getting as they follow along).
+- Link:) https://github.com/RWilbanks-Git/cs454-project3/tree/main/evidence
 
-## Prerequisites
+## Prerequisites 
 - Docker Desktop (Make sure it is open/running before starting!)
 - Terraform (Version 1.5.0 or later)
 - curl
-//////////////////////////////////////////////////////////////////////////////////////////////////
-## General Walkthrough Draft
-### Stuff For Part A
+
+
+## General Walkthrough
 
 First, build the application using the following:
 ```bash
 docker build -t cs454-project3-api:1.0 ./app
 ```
 
-In this repository, only a ".example" file was given to help avoid any potential privacy concerns from the creator. We want a ".tfvars" file, so we will copy the contents of the ".example" file into a new ".tfvars" file. 
+In this repository, only a ".example" file was given to help avoid any potential privacy concerns from the creator. We need a ".tfvars" file, so you will need to copy the contents of the ".example" file into a new ".tfvars" file. 
 Use the following to copy the contents into a new ".tfvars" file:
 ```bash
 Copy-Item .\terraform.tfvars.example .\terraform.tfvars
 ```
 
-Let's start by initializing Terraform:
+Start by initializing Terraform:
 ```bash
 terraform init
 ```
@@ -33,7 +38,7 @@ terraform fmt
 terraform validate
 ```
 
-Let's take a look at what Terraform wants to create/change at the moment:
+Now let's take a look at what Terraform wants to create/change at the moment:
 ```bash
 terraform plan
 ```
@@ -41,25 +46,20 @@ Now, apply the changes mentioned in "terraform plan" using the following:
 ```bash
 terraform apply
 ```
-PowerShell/Terminal will ask if you would like to perform these actions. 
-Reply specifically with "yes" (no quotes) as it requests in order to continue. 
+PowerShell/Terminal will ask if you would like to actually perform the actions mentioned in the plan and/or apply. 
+Reply specifically with "yes" (no quotes) as it requests in order to continue (unless you don't want to for whatever reason). 
 
 After everything finishes, the changes mentioned in "terraform plan" should have been made. 
 
-Now let's take a look at the the address we're going to use to access the API (should be http://localhost:8080), and test it out with curl:
+Take a look at the the address we're going to use to access the API (should be http://localhost:8080), and test it out with curl:
 ```bash
 terraform output
 curl http://localhost:8080
 ```
-In my evidence file, I have already run it once before, so my "localCount" and "redisCount" values are both at 2, but, if this is the first time running this, both should be at 1 and continue to count upwards as you use it (things will change a bit in a minute when we start messing with files though). 
+In my own evidence folder, I have already run it once before, so my "localCount" and "redisCount" values are both at 2 (you can see this in screenshot 6), but, if this is your first time running this, both should be at 1 and continue to count upwards as you use it (things will change a bit in a moment when we start messing with files though). 
 
 
-
-
-//// END OF PART A (I think)
-//// START OF PART B (I think)
-
-Now, let's mess with the files a bit and see what happens.
+Now, we will mess with the files a bit to see what happens.
 To be more specific, let's check and see what happens if we change the the value of an input variable that is used/referenced by the "outputs.tf" file. 
 Here, the "terraform.tfvars" file (or whatever you named your copy of the "terraform.tfvars.example") contains an input variable named "host_port", which has the value of 8080 by default. That value (the 8080) is used to determine what port is used to access the API  (you can see this in what we ran with curl earlier (http://localhost:8080)). 
 
@@ -82,11 +82,7 @@ If you want a better look at how the API container had to be replaced and the re
 docker ps
 ```
 
-
-// I believe this is the END OF PART B
-// STARTING PART C
-
-To take a look and see what Terraform believes it owns, we can take a look at its state list:
+To take a look and see what Terraform believes it owns, take a look at its state list using the following:
 ```bash
 terraform state list
 ```
@@ -106,15 +102,17 @@ docker ps
 curl http://localhost:8081
 ```
 
-
-An explanation for what would be needed to show Redis durability across replacement of the Redis container, the difference of configuration and state, and what happens if a resource is changed manually outside Terraform can be found in the /////////////Extra Questions & Answers File (name will likely change)/////////////////////
-
 When finally done with resources, we can use "terraform destroy" to destroy the project, then check to make sure everything was destroyed by using "docker ps" to check for containers, and/or "terraform state list" to see if anything remains for terraform. It is a good idea to check that none of the resources used (especially ones like "redis:7-alpine") are being used by any older projects or containers, as you are likely to get an error if so (this happened to me on one of my first attempts). 
 ```bash
 terraform destroy
 docker ps
 terraform state list
 ```
-##
+
+## Extra Notes
+You can find screenshots and extra info about this project by going to the evidence folder/directory. The screenshots are numbered in order to how they would appear when following the instructions or steps mentioned above.
+Extra Questions (specifically from Parts C and D) and the Diagram can be found in the "CS454 Project 3; Extra Questions & Diagram.pdf" file.
+Thank you for your time. 
+
 
 
